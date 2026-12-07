@@ -66,9 +66,9 @@ button{font-family:inherit;cursor:pointer}
 header.site{position:sticky;top:0;z-index:60;background:var(--azul-900);box-shadow:0 2px 14px rgba(6,21,39,.35)}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
 .logo{display:flex;align-items:center;gap:10px;color:#fff}
-.logo .logo-txt{font-family:'Archivo';font-weight:900;font-size:1.55rem;letter-spacing:-.01em;line-height:1}
+.logo .logo-txt{font-family:'Archivo';font-weight:900;font-size:1.55rem;letter-spacing:-.01em;line-height:1;margin:0}
 .logo .logo-txt em{font-style:normal;color:#ff5b66}
-.logo .logo-sub{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#9db4d2;font-weight:600}
+.logo .logo-sub{display:block;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#9db4d2;font-weight:600}
 nav.principal{display:none}
 nav.principal ul{list-style:none;display:flex;gap:4px}
 nav.principal a{color:#dbe6f4;font-weight:600;font-size:.92rem;padding:9px 13px;border-radius:9px;display:block}
@@ -200,6 +200,12 @@ footer.site li{margin-bottom:6px}
 footer.site a:hover{color:#fff;text-decoration:underline}
 .creditos{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:16px;font-size:.8rem;color:#7e93b1;text-align:center}
 .creditos strong{color:#c6d5ea}
+/* Acessibilidade (WCAG 2.1 AA) */
+:focus-visible{outline:3px solid var(--azul-400);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}
+  html{scroll-behavior:auto !important}
+}
 </style>
 </head>
 <body>
@@ -237,10 +243,7 @@ footer.site a:hover{color:#fff;text-decoration:underline}
   <div class="wrap header-in">
     <a class="logo" href="#inicio" aria-label="TV Serra Viva — página inicial">
       <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="8" width="44" height="30" rx="6" fill="#d9232e"/><path d="M14 17l8 6-8 6z" fill="#fff"/><path d="M27 29V17h3.4l4.6 7.6V17H38v12h-3.4L30 21.4V29z" fill="#fff"/><path d="M16 42l4-4m12 4l-4-4" stroke="#9db4d2" stroke-width="2.6" stroke-linecap="round"/></svg>
-      <span>
-        <span class="logo-txt">TV <em>Serra Viva</em></span><br>
-        <span class="logo-sub">A TV da nossa região</span>
-      </span>
+      <h1 class="logo-txt">TV <em>Serra Viva</em><span class="logo-sub">A TV da nossa região</span></h1>
     </a>
     <nav class="principal" aria-label="Navegação principal">
       <ul>
